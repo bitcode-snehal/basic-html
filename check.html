@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Selected Checkboxes</title>
+</head>
+<body>
+
+<h1>Choose Your Skills</h1>
+
+<label>
+  <input type="checkbox" class="skillCheckbox" value="Java"> Java
+</label>
+<br>
+<label>
+  <input type="checkbox" class="skillCheckbox" value="HTML"> HTML
+</label>
+<br>
+<label>
+  <input type="checkbox" class="skillCheckbox" value="CSS"> CSS
+</label>
+
+<h3>Selected Skills:</h3>
+<p id="selectedSkills">None</p>
+
+<script>
+  const checkboxes = document.querySelectorAll('.skillCheckbox');
+  const selectedSkills = document.getElementById('selectedSkills');
+  
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+      const selected = Array.from(checkboxes)
+        .filter(cb => cb.checked) 
+        .map(cb => cb.value) 
+        .join(', '); 
+      selectedSkills.textContent = selected || 'None'; 
+    });
+  });
+</script>
+
+</body>
+</html>

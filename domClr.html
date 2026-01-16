@@ -1,0 +1,28 @@
+<!-- <!DOCTYPE html> -->
+<html>
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <h6>Enter Text</h6>
+
+    <input type="text" id="inputText" placeholder="Enter text here">
+    <input type="button" value="Add" onclick="funClick()">
+
+    <ul id="list">
+        <li>Red</li>
+        <li>Green</li>
+    </ul>
+
+    <script>
+        function funClick(){
+            let txt = document.getElementById("inputText").value;
+            let li = document.createElement("li");
+
+            li.innerText = txt;
+            document.getElementById("list").appendChild(li);
+            document.getElementById("inputText").value = "";
+        }
+    </script>
+</body>
+</html>

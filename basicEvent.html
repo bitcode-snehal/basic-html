@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Events - All in One</title>
+</head>
+
+<body>
+
+
+<!-- onclick – Button click
+    1.onmouseover – Mouse hover
+    2.onmouseout – Mouse leave
+    3.onkeyup – Keyboard input
+    4.onchange – Dropdown change
+    5.onload – Page load
+ -->
+
+  <!-- ========================= -->
+  <!-- HEADING -->
+  <!-- ========================= -->
+  <h1>JavaScript Events Examples</h1>
+  <p>All basic JavaScript events demonstrated on one page.</p>
+
+  <hr>
+
+  <!-- ========================= -->
+  <!-- 1. CLICK EVENT -->
+  <!-- ========================= -->
+
+  <!-- Button with onclick event -->
+  <button onclick="clickEvent()">Click Me</button>
+
+  <!-- Paragraph to show result -->
+  <p id="clickResult"></p>
+
+  <script>
+    // Function runs when button is clicked
+    function clickEvent() {
+      document.getElementById("clickResult").innerHTML = "Button was clicked!";
+    }
+  </script>
+
+  <hr>
+
+  <!-- ========================= -->
+  <!-- 2. MOUSE OVER EVENT -->
+  <!-- ========================= -->
+
+  <!-- Text with mouse over event -->
+  <p onmouseover="mouseOverEvent()">
+    Hover your mouse over this text
+  </p>
+
+  <script>
+    // Function runs when mouse is over the text
+    function mouseOverEvent() {
+      alert("Mouse is over the text!");
+    }
+  </script>
+
+  <hr>
+
+  <!-- ========================= -->
+  <!-- 3. MOUSE OUT EVENT -->
+  <!-- ========================= -->
+
+  <!-- Text with mouse out event -->
+  <p onmouseout="mouseOutEvent()">
+    Move your mouse away from this text
+  </p>
+
+  <script>
+    // Function runs when mouse leaves the text
+    function mouseOutEvent() {
+      alert("Mouse left the text!");
+    }
+  </script>
+
+  <hr>
+
+  <!-- ========================= -->
+  <!-- 4. KEYUP EVENT -->
+  <!-- ========================= -->
+
+  <!-- Input box to capture typing -->
+  <input type="text" onkeyup="keyUpEvent(this.value)" placeholder="Type something">
+
+  <!-- Output paragraph -->
+  <p id="keyResult"></p>
+
+  <script>
+    // Function runs when key is released
+    function keyUpEvent(value) {
+      document.getElementById("keyResult").innerHTML = value;
+    }
+  </script>
+
+  <hr>
+
+  <!-- ========================= -->
+  <!-- 5. CHANGE EVENT -->
+  <!-- ========================= -->
+
+  <!-- Dropdown with change event -->
+  <select onchange="changeEvent(this.value)">
+    <option value="">Select a course</option>
+    <option value="HTML">HTML</option>
+    <option value="CSS">CSS</option>
+    <option value="JavaScript">JavaScript</option>
+  </select>
+
+  <p id="changeResult"></p>
+
+  <script>
+    // Function runs when selection changes
+    function changeEvent(course) {
+      document.getElementById("changeResult").innerHTML =
+        "You selected: " + course;
+    }
+  </script>
+
+  <hr>
+
+  <!-- ========================= -->
+  <!-- 6. PAGE LOAD EVENT -->
+  <!-- ========================= -->
+
+  <script>
+    // onload event runs when page finishes loading
+    window.onload = function () {
+      console.log("Page loaded successfully");
+    };
+  </script>
+
+  <!-- ========================= -->
+  <!-- END OF PAGE -->
+  <!-- ========================= -->
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Basic CSS Properties - All in One</title>
+
+  <!-- ========================= -->
+  <!-- INTERNAL CSS START -->
+  <!-- ========================= -->
+  <style>
+
+    /* -------------------------
+       BODY STYLING
+       -------------------------
+       font-family : changes font style
+       background-color : page background color
+    */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* -------------------------
+       TEXT COLOR & FONT SIZE
+       -------------------------
+       color : text color
+       font-size : text size
+       text-align : text alignment
+    */
+    h1 {
+      color: blue;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    /* -------------------------
+       PARAGRAPH STYLING
+       -------------------------
+       margin : space outside element
+       padding : space inside element
+       border : adds border
+    */
+    p {
+      color: green;
+      margin: 20px;
+      padding: 10px;
+      border: 1px solid black;
+    }
+
+    /* -------------------------
+       DIV STYLING
+       -------------------------
+       width : element width
+       height : element height
+       background-color : background
+       border-radius : rounded corners
+    */
+    .box {
+      width: 300px;
+      height: 150px;
+      background-color: lightblue;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px;
+    }
+
+    /* -------------------------
+       LINK STYLING
+       -------------------------
+       text-decoration : removes underline
+       cursor : changes mouse pointer
+    */
+    a {
+      text-decoration: none;
+      color: red;
+      cursor: pointer;
+    }
+
+    /* -------------------------
+       BUTTON STYLING
+       -------------------------
+       border-radius : rounded edges
+       cursor : pointer on hover
+    */
+    button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* -------------------------
+       DISPLAY PROPERTY
+       -------------------------
+       display:block makes span act like a block
+    */
+    span {
+      display: block;
+      color: purple;
+      background-color: aquamarine;
+      margin-top: 10px;
+    }
+
+    /* -------------------------
+       OPACITY
+       -------------------------
+       opacity controls transparency
+    */
+    img {
+      opacity: 0.3;
+    }
+
+  </style>
+  <!-- ========================= -->
+  <!-- INTERNAL CSS END -->
+  <!-- ========================= -->
+</head>
+
+<body>
+
+  <!-- ========================= -->
+  <!-- HEADING EXAMPLE -->
+  <!-- ========================= -->
+  <h1>Basic CSS Properties Demo</h1>
+
+  <!-- ========================= -->
+  <!-- PARAGRAPH EXAMPLE -->
+  <!-- ========================= -->
+  <p>
+    This paragraph shows color, margin, padding, and border properties.
+  </p>
+
+  <!-- ========================= -->
+  <!-- DIV (BOX MODEL) EXAMPLE -->
+  <!-- ========================= -->
+  <div class="box">
+    This div demonstrates width, height, background-color,
+    padding, margin, and border-radius.
+  </div>
+
+  <!-- ========================= -->
+  <!-- LINK EXAMPLE -->
+  <!-- ========================= -->
+  <a href="#">This is a styled link</a>
+
+  <br><br>
+
+  <!-- ========================= -->
+  <!-- BUTTON EXAMPLE -->
+  <!-- ========================= -->
+  <button>Styled Button</button>
+
+  <!-- ========================= -->
+  <!-- SPAN & DISPLAY PROPERTY -->
+  <!-- ========================= -->
+  <span>This span is displayed as a block</span>
+
+  <!-- ========================= -->
+  <!-- IMAGE OPACITY -->
+  <!-- ========================= -->
+  <img src="./img.jpg" alt="Sample Image">
+
+  <ul class="arrow-list">
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+
+<style>
+  .arrow-list {
+    list-style-type: "➤";
+  }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>User Management CRUD</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #89f7fe, #66a6ff);
+  padding: 40px;
+}
+
+.container {
+  max-width: 850px;
+  background: #ffffff;
+  padding: 25px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* FORM */
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 10px 25px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+form button:hover {
+  opacity: 0.9;
+}
+
+.error {
+  color: red;
+  width: 100%;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.controls input {
+  padding: 8px;
+  width: 60%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.controls button {
+  padding: 8px 20px;
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+/* ACTION BUTTONS */
+.action-btn {
+  padding: 6px 14px;
+  margin: 0 4px;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.edit {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+.delete {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  width: 350px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+}
+
+.modal-actions button {
+  margin: 10px 5px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save {
+  background: #28a745;
+  color: white;
+}
+
+.cancel {
+  background: #6c757d;
+  color: white;
+}
+
+.confirm {
+  background: #dc3545;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>User Management</h2>
+
+  <form id="userForm">
+    <input type="text" id="name" placeholder="Name" />
+    <input type="email" id="email" placeholder="Email" />
+    <input type="number" id="age" placeholder="Age" />
+    <button type="submit">Add User</button>
+    <p class="error" id="errorMsg"></p>
+  </form>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search by name..." />
+    <button onclick="sortByAge()">Sort by Age</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+  </table>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal" id="editModal">
+  <div class="modal-content">
+    <h3>Edit User</h3>
+    <input id="editName" />
+    <input id="editEmail" />
+    <input id="editAge" type="number" />
+    <div class="modal-actions">
+      <button class="save" onclick="updateUser()">Save</button>
+      <button class="cancel" onclick="closeEditModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal" id="deleteModal">
+  <div class="modal-content">
+    <h3>Are you sure?</h3>
+    <p>This user will be permanently deleted.</p>
+    <div class="modal-actions">
+      <button class="confirm" onclick="confirmDelete()">Delete</button>
+      <button class="cancel" onclick="closeDeleteModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let editUserId = null;
+let deleteUserId = null;
+
+const userTable = document.getElementById("userTable");
+const errorMsg = document.getElementById("errorMsg");
+const searchInput = document.getElementById("search");
+
+document.getElementById("userForm").addEventListener("submit", addUser);
+searchInput.addEventListener("input", searchUsers);
+
+function addUser(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const age = document.getElementById("age").value.trim();
+
+  if (!name || !email || !age) {
+    errorMsg.textContent = "All fields are required";
+    return;
+  }
+  if (!email.includes("@")) {
+    errorMsg.textContent = "Invalid email";
+    return;
+  }
+  if (age <= 0) {
+    errorMsg.textContent = "Age must be greater than 0";
+    return;
+  }
+
+  users.push({ id: Date.now(), name, email, age });
+  e.target.reset();
+  errorMsg.textContent = "";
+  saveAndRender();
+}
+
+function renderUsers(list = users) {
+  userTable.innerHTML = "";
+  list.forEach(user => {
+    userTable.innerHTML += `
+      <tr>
+        <td>${user.name}</td>
+        <td>${user.email}</td>
+        <td>${user.age}</td>
+        <td>
+          <button class="action-btn edit" onclick="openEditModal(${user.id})">Edit</button>
+          <button class="action-btn delete" onclick="openDeleteModal(${user.id})">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+function openEditModal(id) {
+  const user = users.find(u => u.id === id);
+  editUserId = id;
+  editName.value = user.name;
+  editEmail.value = user.email;
+  editAge.value = user.age;
+  editModal.style.display = "flex";
+}
+
+function updateUser() {
+  users = users.map(u =>
+    u.id === editUserId
+      ? { ...u, name: editName.value, email: editEmail.value, age: editAge.value }
+      : u
+  );
+  closeEditModal();
+  saveAndRender();
+}
+
+function closeEditModal() {
+  editModal.style.display = "none";
+}
+
+function openDeleteModal(id) {
+  deleteUserId = id;
+  deleteModal.style.display = "flex";
+}
+
+function confirmDelete() {
+  users = users.filter(u => u.id !== deleteUserId);
+  closeDeleteModal();
+  saveAndRender();
+}
+
+function closeDeleteModal() {
+  deleteModal.style.display = "none";
+}
+
+function searchUsers() {
+  const value = searchInput.value.toLowerCase();
+  renderUsers(users.filter(u => u.name.toLowerCase().includes(value)));
+}
+
+function sortByAge() {
+  users.sort((a, b) => a.age - b.age);
+  saveAndRender();
+}
+
+function saveAndRender() {
+  localStorage.setItem("users", JSON.stringify(users));
+  renderUsers();
+}
+
+renderUsers();
+</script>
+
+</body>
+</html>
